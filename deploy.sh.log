@@ -1,0 +1,76 @@
++ docker stop nginx-cont
+nginx-cont
++ docker rm nginx-cont
+nginx-cont
++ docker build -t devops/nginx-server ./nginx
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dockerfile
+#1 transferring dockerfile: 232B done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/nginx:latest
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.2s
+
+#4 [1/4] FROM docker.io/library/nginx:latest@sha256:341bf0f3ce6c5277d6002cf6e1fb0319fa4252add24ab6a0e262e0056d313208
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 103B done
+#5 DONE 0.2s
+
+#6 [2/4] ADD ./index.html /var/www/html/index.html
+#6 CACHED
+
+#7 [3/4] ADD ./nginx-conf/nginx.conf /etc/nginx/conf.d/default.conf
+#7 CACHED
+
+#8 [4/4] RUN /usr/sbin/nginx -t
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 writing image sha256:6e7a1edc78cea5a1dc3effa357ccbafcf0c91aa746c8ff3bdeafebc5b166351d 0.0s done
+#9 naming to docker.io/devops/nginx-server
+#9 naming to docker.io/devops/nginx-server 0.1s done
+#9 DONE 0.2s
++ docker run -d --name nginx-cont -p 54321:80 --restart unless-stopped devops/nginx-server
+b7f1e0ffe7956977d011386fcc45e3ef899a0f8c595d528e5b3796659f6b4d3e
++ echo Проверяем
+Проверяем
++ docker ps -a
+CONTAINER ID   IMAGE                 COMMAND                  CREATED         STATUS                     PORTS                                                                                  NAMES
+b7f1e0ffe795   devops/nginx-server   "/docker-entrypoint.…"   1 second ago    Up Less than a second      0.0.0.0:54321->80/tcp, [::]:54321->80/tcp                                              nginx-cont
+952c57b70f82   devops-lab2-nginx     "/bin/bash"              4 weeks ago     Exited (255) 2 weeks ago   0.0.0.0:50022->22/tcp, [::]:50022->22/tcp, 0.0.0.0:50080->80/tcp, [::]:50080->80/tcp   devops-lab2
+4b16d63581b4   postgres              "docker-entrypoint.s…"   3 months ago    Exited (0) 3 months ago                                                                                           study24-postgres-db
+80b97e7c8491   mongo:latest          "docker-entrypoint.s…"   3 months ago    Exited (0) 3 months ago                                                                                           my-mongodb
+47df8d97b45d   423                   "/usr/bin/docker-qui…"   15 months ago   Exited (0) 15 months ago                                                                                          gifted_lamarr
++ sleep 5
++ curl 127.0.0.1:54321
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   147  100   147    0     0   159k      0 --:--:-- --:--:-- --:--:--  143k
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevOps Course 2024</title>
+    </head>
+    <body>
+        DevOps Course 2024!
+    </body>
+</html>
++ docker logs -n 10 nginx-cont
+2026/02/22 18:38:22 [notice] 1#1: start worker process 31
+2026/02/22 18:38:22 [notice] 1#1: start worker process 32
+2026/02/22 18:38:22 [notice] 1#1: start worker process 33
+2026/02/22 18:38:22 [notice] 1#1: start worker process 34
+2026/02/22 18:38:22 [notice] 1#1: start worker process 35
+2026/02/22 18:38:22 [notice] 1#1: start worker process 36
+2026/02/22 18:38:22 [notice] 1#1: start worker process 37
+2026/02/22 18:38:22 [notice] 1#1: start worker process 38
+2026/02/22 18:38:22 [notice] 1#1: start worker process 39
+172.17.0.1 - - [22/Feb/2026:18:38:27 +0000] "GET / HTTP/1.1" 200 147 "-" "curl/8.5.0" "-"

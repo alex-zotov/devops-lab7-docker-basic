@@ -1,0 +1,13 @@
++ docker exec nginx-cont nginx -s reload
+2026/02/22 20:11:32 [notice] 64#64: signal process started
++ docker logs -n 10 nginx-cont
+2026/02/22 20:11:32 [notice] 1#1: start worker process 72
+2026/02/22 20:11:32 [notice] 1#1: start worker process 73
+2026/02/22 20:11:32 [notice] 1#1: start worker process 74
+2026/02/22 20:11:32 [notice] 1#1: start worker process 75
+2026/02/22 20:11:32 [notice] 1#1: start worker process 76
+2026/02/22 20:11:32 [notice] 1#1: start worker process 77
+2026/02/22 20:11:32 [notice] 1#1: start worker process 78
+2026/02/22 20:11:32 [notice] 1#1: start worker process 79
+2026/02/22 20:11:32 [notice] 1#1: start worker process 80
+2026/02/22 20:11:32 [notice] 1#1: start worker process 81

@@ -1,0 +1,140 @@
++ docker stop nginx-cont
+nginx-cont
++ docker rm nginx-cont
+nginx-cont
++ docker build -t devops/nginx-server ./nginx
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dockerfile
+#1 transferring dockerfile: 233B done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/nginx:latest
+#2 DONE 1.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.2s
+
+#4 [1/3] FROM docker.io/library/nginx:latest@sha256:341bf0f3ce6c5277d6002cf6e1fb0319fa4252add24ab6a0e262e0056d313208
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 103B done
+#5 DONE 0.2s
+
+#6 [2/3] ADD ./index.html /var/www/html/index.html
+#6 CACHED
+
+#7 [3/3] ADD ./nginx-conf/nginx.conf /etc/nginx/conf.d/default.conf
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 writing image sha256:3ef5dafe99dbf586f8d5cfebfbded22bbe6345c0853768aacb980495c1c63c3a 0.1s done
+#8 naming to docker.io/devops/nginx-server
+#8 naming to docker.io/devops/nginx-server 0.0s done
+#8 DONE 0.2s
++ docker run -d --name nginx-cont -p 54321:80 -p 54443:443 --restart unless-stopped -v ./nginx/certs/:/etc/nginx/certs/:ro devops/nginx-server
+128f016840145f197c4ae3e056f05622389863f1984a57744ba13a25c9a79f4b
++ echo Проверяем
+Проверяем
++ docker ps
+CONTAINER ID   IMAGE                 COMMAND                  CREATED         STATUS        PORTS                                                                                    NAMES
+128f01684014   devops/nginx-server   "/docker-entrypoint.…"   2 seconds ago   Up 1 second   0.0.0.0:54321->80/tcp, [::]:54321->80/tcp, 0.0.0.0:54443->443/tcp, [::]:54443->443/tcp   nginx-cont
++ sleep 5
++ docker exec nginx-cont nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ curl 127.0.0.1:54321
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   147  100   147    0     0   167k      0 --:--:-- --:--:-- --:--:--  143k
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevOps Course 2024</title>
+    </head>
+    <body>
+        DevOps Course 2024!
+    </body>
+</html>
++ curl -v --insecure https://127.0.0.1:54443
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:54443...
+* Connected to 127.0.0.1 (127.0.0.1) port 54443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [43 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [938 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+* ALPN: server accepted http/1.1
+* Server certificate:
+*  subject: C=RU; ST=59; L=Perm; O=Devops Course; CN=devops.course.ru
+*  start date: Feb 22 18:55:04 2026 GMT
+*  expire date: Feb 22 18:55:04 2027 GMT
+*  issuer: C=RU; ST=59; L=Perm; O=Devops Course; CN=devops.course.ru
+*  SSL certificate verify result: self-signed certificate (18), continuing anyway.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+* using HTTP/1.x
+} [5 bytes data]
+> GET / HTTP/1.1
+> Host: 127.0.0.1:54443
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Server: nginx/1.29.5
+< Date: Sun, 22 Feb 2026 20:05:28 GMT
+< Content-Type: text/html
+< Content-Length: 147
+< Last-Modified: Sun, 22 Feb 2026 17:41:37 GMT
+< Connection: keep-alive
+< ETag: "699b3fd1-93"
+< Accept-Ranges: bytes
+< 
+{ [147 bytes data]
+100   147  100   147    0     0  22480      0 --:--:-- --:--:-- --:--:-- 24500
+* Connection #0 to host 127.0.0.1 left intact
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DevOps Course 2024</title>
+    </head>
+    <body>
+        DevOps Course 2024!
+    </body>
+</html>
++ docker logs -n 10 nginx-cont
+2026/02/22 20:05:23 [notice] 1#1: start worker process 32
+2026/02/22 20:05:23 [notice] 1#1: start worker process 33
+2026/02/22 20:05:23 [notice] 1#1: start worker process 34
+2026/02/22 20:05:23 [notice] 1#1: start worker process 35
+2026/02/22 20:05:23 [notice] 1#1: start worker process 36
+2026/02/22 20:05:23 [notice] 1#1: start worker process 37
+2026/02/22 20:05:23 [notice] 1#1: start worker process 38
+2026/02/22 20:05:23 [notice] 1#1: start worker process 39
+172.17.0.1 - - [22/Feb/2026:20:05:28 +0000] "GET / HTTP/1.1" 200 147 "-" "curl/8.5.0" "-"
+172.17.0.1 - - [22/Feb/2026:20:05:28 +0000] "GET / HTTP/1.1" 200 147 "-" "curl/8.5.0" "-"
